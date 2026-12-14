@@ -12,6 +12,7 @@ TARGET_HW_PX4_FMU_V4                   11
 TARGET_HW_PX4_FMU_V4_PRO               13 # same as TARGET_HW_PX4_PIO_V3
 TARGET_HW_UVIFY_CORE                   20 # same as AP_HW_F4BY (conflict with AP)
 TARGET_HW_PX4_FMU_V5                   50
+TARGET_HW_TH3SEUS                   42024 # private custom board, not for upstream use
 TARGET_HW_PX4_FMU_V5X                  51
 TARGET_HW_PX4_FMU_V6                   52
 TARGET_HW_PX4_FMU_V6X                  53

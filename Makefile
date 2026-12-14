@@ -92,7 +92,8 @@ TARGETS	= \
 	uvify_core_bl \
 	atl_mantis_edu_bl \
 	thepeach_k1_bl \
-	thepeach_r1_bl
+	thepeach_r1_bl \
+	th3seus_bl
 
 all:	$(TARGETS) sizes
 
@@ -140,6 +141,9 @@ px4fmuv5_bl:$(MAKEFILE_LIST) $(LIBOPENCM3)
 
 px4fmuv5x_bl:$(MAKEFILE_LIST) $(LIBOPENCM3)
 	${MAKE} ${MKFLAGS} -f  Makefile.f7 TARGET_HW=PX4_FMU_V5X LINKER_FILE=stm32f7.ld TARGET_FILE_NAME=$@
+
+th3seus_bl:$(MAKEFILE_LIST) $(LIBOPENCM3)
+	${MAKE} ${MKFLAGS} -f  Makefile.f7 TARGET_HW=TH3SEUS LINKER_FILE=stm32f7.ld TARGET_FILE_NAME=$@
 
 mindpxv2_bl: $(MAKEFILE_LIST) $(LIBOPENCM3)
 	${MAKE} ${MKFLAGS} -f  Makefile.f4 TARGET_HW=MINDPX_V2 LINKER_FILE=stm32f4.ld TARGET_FILE_NAME=$@

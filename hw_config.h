@@ -383,6 +383,59 @@
  * # define BOARD_FORCE_BL_CLOCK_BIT       RCC_AHB1ENR_IOPEEN
  * # define BOARD_FORCE_BL_PULL            GPIO_PUPD_PULLUP
 */
+
+/****************************************************************************
+ * TARGET_HW_TH3SEUS
+ *
+ * Custom board, STM32F765VIT6 (F7), same die family as PX4_FMU_V5 but
+ * 100-pin package with a 24MHz crystal (not V5's 16MHz) -- clock struct
+ * in main_f7.c parameterizes on OSC_FREQ (PLLM=OSC_FREQ keeps 1MHz VCO
+ * input) so this needs no new clock code, just OSC_FREQ=24 below.
+ * APP_LOAD_ADDRESS matches boards/th3seus/ariadne-lite's script.ld FLASH_AXIM
+ * origin (0x08008000, 32K reserved) in PX4-Autopilot.
+ ****************************************************************************/
+
+#elif  defined(TARGET_HW_TH3SEUS)
+
+# define APP_LOAD_ADDRESS               0x08008000
+# define BOOTLOADER_DELAY               5000
+# define INTERFACE_USB                  1
+# define INTERFACE_USART                1
+# define USBDEVICESTRING                "PX4 BL TH3SEUS"
+# define USBPRODUCTID                   0x0011
+# define BOOT_DELAY_ADDRESS             0x00000200
+
+# define BOARD_TYPE                     42024
+# define _FLASH_KBYTES                  (*(uint16_t *)0x1ff0f442)
+# define BOARD_FLASH_SECTORS            ((_FLASH_KBYTES == 0x400) ? 7 : 11)
+# define BOARD_FLASH_SIZE               (_FLASH_KBYTES * 1024)
+
+# define OSC_FREQ                       24
+
+/* Single amber LED (PE12) --
+ * used for both activity and bootloader-mode indication, this board has
+ * no second LED for the bootloader to distinguish the two states with.
+ */
+# define BOARD_PIN_LED_ACTIVITY         GPIO12
+# define BOARD_PIN_LED_BOOTLOADER       GPIO12
+# define BOARD_PORT_LEDS                GPIOE
+# define BOARD_CLOCK_LEDS               RCC_AHB1ENR_GPIOEEN
+# define BOARD_LED_ON                   gpio_clear
+# define BOARD_LED_OFF                  gpio_set
+
+/* USART2 = SERIAL1/TELEM1 on PD5(TX)/PD6(RX), same pins PX4_FMU_V5 uses */
+# define BOARD_USART                    USART2
+# define BOARD_USART_CLOCK_REGISTER     RCC_APB1ENR
+# define BOARD_USART_CLOCK_BIT          RCC_APB1ENR_USART2EN
+
+# define BOARD_PORT_USART               GPIOD
+# define BOARD_PORT_USART_AF            GPIO_AF7
+# define BOARD_PIN_TX                   GPIO5
+# define BOARD_PIN_RX                   GPIO6
+# define BOARD_USART_PIN_CLOCK_REGISTER RCC_AHB1ENR
+# define BOARD_USART_PIN_CLOCK_BIT      RCC_AHB1ENR_GPIODEN
+# define SERIAL_BREAK_DETECT_DISABLED   1
+
 /****************************************************************************
  * TARGET_HW_PX4_FMU_V5X
  ****************************************************************************/
