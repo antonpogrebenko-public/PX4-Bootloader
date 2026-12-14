@@ -1,0 +1,45 @@
+# TH3SEUS bootloader fork CI: build th3seus_bl on every push to a th3seus/*
+# branch and every pull request. GitHub-hosted runners only, no secrets.
+# Uses the same container as the Ariadne Lite firmware fork, so the binary
+# matches the one committed there as extras/th3seus_ariadne-lite_bootloader.bin.
+name: TH3SEUS bootloader build
+
+on:
+  push:
+    branches:
+      - 'th3seus/**'
+  pull_request:
+    branches:
+      - 'th3seus/**'
+
+permissions:
+  contents: read
+
+jobs:
+  th3seus_bl:
+    name: th3seus_bl
+    runs-on: ubuntu-24.04
+    container:
+      image: px4io/px4-dev-nuttx-focal:2022-08-12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          arm-none-eabi-gcc --version | head -1
+          make th3seus_bl
+          sha256sum build/th3seus_bl/th3seus_bl.bin
+          ls -l build/th3seus_bl/th3seus_bl.bin
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: th3seus_bl-${{ github.sha }}
+          path: |
+            build/th3seus_bl/th3seus_bl.bin
+            build/th3seus_bl/th3seus_bl.elf
+            build/th3seus_bl/th3seus_bl.hex
+          if-no-files-found: error
