@@ -30,6 +30,8 @@ jobs:
       - name: Build
         run: |
           arm-none-eabi-gcc --version | head -1
+          # libopencm3 header generation calls `python`; the container only has python3
+          command -v python >/dev/null || ln -s "$(command -v python3)" /usr/local/bin/python
           make th3seus_bl
           sha256sum build/th3seus_bl/th3seus_bl.bin
           ls -l build/th3seus_bl/th3seus_bl.bin
